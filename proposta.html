@@ -45,6 +45,30 @@
     </div>
   </section>
 
+  <section class="proposal-editor">
+    <div class="sales-copy">
+      <span class="tag">PROPOSTA EDITAVEL</span>
+      <h2>Monte a proposta antes de salvar em PDF.</h2>
+    </div>
+
+    <form class="proposal-form" id="proposalForm">
+      <input id="proposalClient" type="text" placeholder="Nome do cliente">
+      <input id="proposalPackage" type="text" placeholder="Pacote" value="Pro">
+      <input id="proposalSetup" type="text" placeholder="Valor de setup" value="R$ 2.500">
+      <input id="proposalMonthly" type="text" placeholder="Mensalidade" value="R$ 497/mês">
+      <input id="proposalDeadline" type="text" placeholder="Prazo" value="7 dias">
+      <button type="button" onclick="updateProposal()">Atualizar proposta</button>
+    </form>
+
+    <div class="proposal-summary">
+      <div><small>Cliente</small><strong id="summaryClient">Cliente selecionado</strong></div>
+      <div><small>Pacote</small><strong id="summaryPackage">Pro</strong></div>
+      <div><small>Setup</small><strong id="summarySetup">R$ 2.500</strong></div>
+      <div><small>Mensalidade</small><strong id="summaryMonthly">R$ 497/mês</strong></div>
+      <div><small>Prazo</small><strong id="summaryDeadline">7 dias</strong></div>
+    </div>
+  </section>
+
   <section class="features" id="pacotes">
     <div class="feature-card">
       <h3>Prototipo Premium</h3>
@@ -101,5 +125,8 @@
       <div><strong>Fase 3</strong><span>Automacoes, relatorios e integracoes.</span></div>
     </div>
   </section>
+
+  <footer>Nano Security AI © 2026 - Criado por Anicely Cruz</footer>
 </body>
+<script src="js/proposta.js"></script>
 </html>

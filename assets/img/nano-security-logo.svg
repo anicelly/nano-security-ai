@@ -1,0 +1,11 @@
+<svg width="320" height="96" viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="320" height="96" rx="18" fill="#050816"/>
+  <rect x="16" y="16" width="64" height="64" rx="16" fill="#0F172A" stroke="#00D9FF" stroke-width="2"/>
+  <path d="M31 60V35h7l20 25V35h7v25h-7L38 35v25h-7Z" fill="#00FF9D"/>
+  <path d="M26 24h44M26 72h44" stroke="#00D9FF" stroke-width="3" stroke-linecap="round"/>
+  <text x="96" y="43" fill="#E2E8F0" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">Nano Security</text>
+  <text x="96" y="68" fill="#00D9FF" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">AI</text>
+  <circle cx="286" cy="24" r="5" fill="#00FF9D"/>
+  <circle cx="300" cy="24" r="5" fill="#00D9FF"/>
+  <circle cx="272" cy="24" r="5" fill="#EF4444"/>
+</svg>

@@ -182,6 +182,60 @@ body{
   cursor:pointer;
 }
 
+.presentation-box{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:24px;
+  align-items:center;
+  background:
+    linear-gradient(135deg,rgba(0,217,255,0.11),rgba(0,255,157,0.06)),
+    rgba(17,24,39,0.88);
+  border:1px solid rgba(0,217,255,0.16);
+  border-radius:8px;
+  padding:26px;
+  margin-bottom:30px;
+}
+
+.presentation-box h2{
+  font-family:'Orbitron', sans-serif;
+  color:#00D9FF;
+  margin:8px 0 12px;
+}
+
+.presentation-box p{
+  color:#CBD5E1;
+  line-height:1.6;
+}
+
+.eyebrow{
+  color:#00FF9D;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.presentation-actions{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(150px,1fr));
+  gap:10px;
+  min-width:330px;
+}
+
+.presentation-actions button{
+  border:1px solid rgba(0,217,255,0.22);
+  background:rgba(3,7,18,0.72);
+  color:#E2E8F0;
+  border-radius:8px;
+  padding:13px;
+  cursor:pointer;
+  font-weight:900;
+}
+
+.presentation-actions button:first-child,
+.presentation-actions button:nth-child(3){
+  background:linear-gradient(135deg,#00D9FF,#00FF9D);
+  color:#050816;
+}
+
 .button-row{
   display:flex;
   gap:10px;
@@ -192,7 +246,7 @@ body{
 
 .cards{
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(5,1fr);
   gap:22px;
   margin-bottom:30px;
 }
@@ -989,6 +1043,7 @@ td{
 ========================= */
 
 .card,
+.presentation-box,
 .chart-box,
 .terminal-box,
 .alerts-box,
@@ -1001,6 +1056,7 @@ td{
 }
 
 .card::before,
+.presentation-box::before,
 .chart-box::before,
 .terminal-box::before,
 .alerts-box::before,
@@ -1075,6 +1131,7 @@ canvas{
 }
 
 .card,
+.presentation-box,
 .chart-box,
 .terminal-box,
 .alerts-box,
@@ -1172,7 +1229,14 @@ table{
 
   .cards,
   .charts,
-  .ai-grid{
+  .ai-grid,
+  .presentation-box{
+    grid-template-columns:1fr;
+  }
+
+  .presentation-actions{
+    min-width:0;
+    width:100%;
     grid-template-columns:1fr;
   }
 
@@ -1222,6 +1286,7 @@ table{
   }
 
   .card,
+  .presentation-box,
   .chart-box,
   .terminal-box,
   .alerts-box,

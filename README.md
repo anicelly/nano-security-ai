@@ -2,6 +2,8 @@
 
 Central SOC futurista para demonstracoes comerciais de seguranca com IA.
 
+Criado por **Anicely Cruz**.
+
 ## Visao geral
 
 Nano Security AI e uma experiencia de monitoramento inteligente com dashboard,

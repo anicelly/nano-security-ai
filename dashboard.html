@@ -33,6 +33,7 @@
 
     <nav>
       <a href="#">Dashboard</a>
+      <a href="#presentation">Apresentacao</a>
       <a href="#ai-module">IA Security</a>
       <a href="#threat-map">Mapa</a>
       <a href="#alerts">Alertas</a>
@@ -55,8 +56,26 @@
         <strong id="clientBadge">Sistema online</strong>
       </div>
 
-      <button class="tour-button" onclick="startGuidedDemo()">Demo guiada</button>
+      <button class="tour-button" onclick="startGuidedDemo()">Modo apresentacao</button>
     </header>
+
+    <section class="presentation-box" id="presentation">
+      <div>
+        <span class="eyebrow">CENTRAL EXECUTIVA</span>
+        <h2>Modo apresentacao comercial</h2>
+        <p>
+          Use este painel durante a reuniao para demonstrar ameacas, gerar
+          recomendacoes e entregar um relatorio executivo sem expor telas tecnicas.
+        </p>
+      </div>
+
+      <div class="presentation-actions">
+        <button onclick="startGuidedDemo()">Iniciar apresentacao</button>
+        <button onclick="generateAlert()">Gerar evento critico</button>
+        <button onclick="openBackendPdf()">Relatorio PDF</button>
+        <button onclick="resetPresentation()">Restaurar ambiente</button>
+      </div>
+    </section>
 
     <section class="cards">
       <div class="card">
@@ -81,6 +100,12 @@
         <p>Firewall</p>
         <h3>98%</h3>
         <span>Protegido</span>
+      </div>
+
+      <div class="card">
+        <p>Maturidade</p>
+        <h3 id="maturityCount">82</h3>
+        <span>Score executivo</span>
       </div>
     </section>
 
@@ -178,7 +203,7 @@
     <section class="threat-map-box" id="threat-map">
       <div class="alerts-top">
         <h3>Mapa de Ameacas</h3>
-        <button onclick="toggleDemoMode()" id="demoBtn">Iniciar Demo Mode</button>
+        <button onclick="toggleDemoMode()" id="demoBtn">Iniciar monitoramento</button>
       </div>
 
       <div class="threat-map">
@@ -210,7 +235,7 @@
     <section class="alerts-box" id="alerts">
       <div class="alerts-top">
         <h3>Alertas Recentes</h3>
-        <button onclick="generateAlert()">Simular ameaca</button>
+        <button onclick="generateAlert()">Gerar evento</button>
         <button onclick="sendCriticalNotification()">Enviar alerta</button>
       </div>
 

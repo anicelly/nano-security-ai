@@ -103,6 +103,7 @@ function syncKpis(metrics) {
   document.getElementById('alertsCount').textContent = metrics.alerts;
   document.getElementById('riskCount').textContent = `${metrics.risk}%`;
   document.getElementById('devicesCount').textContent = metrics.devices;
+  document.getElementById('maturityCount').textContent = metrics.maturity || 82;
 }
 
 function getAuthToken() {
@@ -289,7 +290,7 @@ async function sendCriticalNotification() {
 }
 
 function startGuidedDemo() {
-  appendTerminalLog('> Demo guiada iniciada: apresentando SOC inteligente.');
+  appendTerminalLog('> Modo apresentacao iniciado: apresentando SOC inteligente.');
 
   setTimeout(() => document.getElementById('ai-module').scrollIntoView({ behavior: 'smooth' }), 700);
   setTimeout(() => {
@@ -462,7 +463,7 @@ function toggleDemoMode() {
 
   if (!demoMode) {
     demoMode = true;
-    btn.textContent = 'Parar Demo Mode';
+    btn.textContent = 'Parar monitoramento';
     btn.style.background = 'linear-gradient(135deg,#00FF9D,#00D9FF)';
 
     demoInterval = setInterval(() => {
@@ -476,8 +477,19 @@ function toggleDemoMode() {
 
   demoMode = false;
   clearInterval(demoInterval);
-  btn.textContent = 'Iniciar Demo Mode';
+  btn.textContent = 'Iniciar monitoramento';
   btn.style.background = 'linear-gradient(135deg,#EF4444,#FACC15)';
+}
+
+async function resetPresentation() {
+  try {
+    await apiRequest('/admin/reset-presentation', { method: 'POST' });
+    appendTerminalLog('> Ambiente de apresentacao restaurado.');
+    await loadDashboard();
+    await loadAdminPanel();
+  } catch (_error) {
+    appendTerminalLog('> Entre com admin/admin123 para restaurar o ambiente.');
+  }
 }
 
 cards.forEach((card, index) => {
