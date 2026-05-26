@@ -1,0 +1,11 @@
+{
+  "companyName": "Nano Security AI",
+  "clientName": "Cliente Demo",
+  "sector": "Condominio inteligente",
+  "primaryColor": "#00D9FF",
+  "accentColor": "#00FF9D",
+  "alertChannel": "WhatsApp + E-mail",
+  "supportPlan": "MVP Comercial",
+  "logoText": "NS",
+  "onboardingComplete": false
+}

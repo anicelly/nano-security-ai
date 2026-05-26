@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "event": "Login suspeito",
+    "origin": "IP 192.168.0.44",
+    "risk": "Alto",
+    "class": "high",
+    "status": "Em analise",
+    "createdAt": "2026-05-26T12:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "event": "QR Code autorizado",
+    "origin": "Portaria 01",
+    "risk": "Baixo",
+    "class": "low",
+    "status": "Liberado",
+    "createdAt": "2026-05-26T12:03:00.000Z"
+  },
+  {
+    "id": 3,
+    "event": "Dispositivo desconhecido",
+    "origin": "Rede interna",
+    "risk": "Medio",
+    "class": "medium",
+    "status": "Monitorando",
+    "createdAt": "2026-05-26T12:06:00.000Z"
+  },
+  {
+    "id": 4,
+    "event": "Reconhecimento facial",
+    "origin": "Entrada principal",
+    "risk": "Baixo",
+    "class": "low",
+    "status": "Validado",
+    "createdAt": "2026-05-26T12:09:00.000Z"
+  },
+  {
+    "id": 5,
+    "event": "Tentativa de invasao",
+    "origin": "IP 10.0.0.45",
+    "risk": "Alto",
+    "class": "high",
+    "status": "Bloqueado",
+    "createdAt": "2026-05-26T12:12:00.000Z"
+  }
+]

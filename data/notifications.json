@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1779809390638,
+    "type": "security-alert",
+    "channel": "WhatsApp + E-mail",
+    "message": "Teste de alerta comercial",
+    "status": "simulado",
+    "createdAt": "2026-05-26T15:29:50.638Z"
+  },
+  {
+    "id": 1,
+    "type": "critical-alert",
+    "channel": "WhatsApp + E-mail",
+    "message": "Ameaca critica detectada no perimetro digital.",
+    "status": "simulado",
+    "createdAt": "2026-05-26T12:15:00.000Z"
+  }
+]

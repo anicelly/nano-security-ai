@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "name": "Login fora do horario",
+    "condition": "access_time = night",
+    "risk": "Alto",
+    "action": "Exigir MFA e notificar analista"
+  },
+  {
+    "id": 2,
+    "name": "Dispositivo desconhecido",
+    "condition": "device_status = unknown",
+    "risk": "Medio",
+    "action": "Colocar dispositivo em monitoramento"
+  }
+]

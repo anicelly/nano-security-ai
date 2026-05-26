@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Nano Security AI</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="bg-grid"></div>
+
+  <div class="onboarding-modal" id="onboardingModal" hidden>
+    <form class="onboarding-card" id="onboardingForm">
+      <span class="tag">SETUP INICIAL</span>
+      <h2>Configure a central do cliente</h2>
+      <p>Preencha os dados para deixar a demo com identidade comercial antes da apresentacao.</p>
+
+      <input name="companyName" type="text" placeholder="Nome do produto" value="Nano Security AI">
+      <input name="clientName" type="text" placeholder="Nome do cliente">
+      <input name="sector" type="text" placeholder="Segmento">
+      <input name="logoText" type="text" placeholder="Sigla da marca">
+      <input name="alertChannel" type="text" placeholder="Canal de alerta">
+
+      <button type="submit">Ativar central</button>
+    </form>
+  </div>
+
+  <aside class="sidebar">
+    <div class="logo"><span>Nano</span> Security AI</div>
+
+    <nav>
+      <a href="#">Dashboard</a>
+      <a href="#ai-module">IA Security</a>
+      <a href="#threat-map">Mapa</a>
+      <a href="#alerts">Alertas</a>
+      <a href="#terminal-area">Logs</a>
+      <a href="#settings">Cliente</a>
+      <a href="#admin">Admin</a>
+      <a href="index.html">Sair</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="dashboardTitle">Security Control Center</h1>
+        <p>Monitoramento inteligente em tempo real</p>
+      </div>
+
+      <div class="status-online">
+        <span></span>
+        <strong id="clientBadge">Sistema online</strong>
+      </div>
+
+      <button class="tour-button" onclick="startGuidedDemo()">Demo guiada</button>
+    </header>
+
+    <section class="cards">
+      <div class="card">
+        <p>Dispositivos</p>
+        <h3 id="devicesCount">128</h3>
+        <span>+12 ativos</span>
+      </div>
+
+      <div class="card">
+        <p>Alertas</p>
+        <h3 id="alertsCount">14</h3>
+        <span>IA monitorando</span>
+      </div>
+
+      <div class="card">
+        <p>Risco Medio</p>
+        <h3 id="riskCount">37%</h3>
+        <span>Controlado</span>
+      </div>
+
+      <div class="card">
+        <p>Firewall</p>
+        <h3>98%</h3>
+        <span>Protegido</span>
+      </div>
+    </section>
+
+    <section class="charts">
+      <div class="chart-box">
+        <div class="chart-top">
+          <h3>Eventos de Seguranca</h3>
+        </div>
+        <canvas id="eventsChart"></canvas>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-top">
+          <h3>Nivel de Risco</h3>
+        </div>
+        <canvas id="riskChart"></canvas>
+      </div>
+    </section>
+
+    <section class="ai-module" id="ai-module">
+      <div class="section-header">
+        <div>
+          <h2>AI Security Module</h2>
+          <p>Analise inteligente, QR Code, reconhecimento facial e relatorio automatico.</p>
+        </div>
+
+        <div class="button-row">
+          <button onclick="generateAIReport()">Gerar relatorio IA</button>
+          <button onclick="openBackendPdf()">Abrir PDF</button>
+        </div>
+      </div>
+
+      <div class="ai-grid">
+        <div class="ai-card">
+          <h3>Analise de Risco</h3>
+          <input type="text" id="riskUser" placeholder="Nome do usuario">
+
+          <select id="riskAccess">
+            <option value="">Tipo de acesso</option>
+            <option value="normal">Login comum</option>
+            <option value="night">Login fora do horario</option>
+            <option value="failed">Falhas repetidas de senha</option>
+            <option value="unknown">Dispositivo desconhecido</option>
+          </select>
+
+          <button onclick="analyzeSecurityRisk()">Analisar com IA</button>
+
+          <div class="ai-result" id="riskResult">
+            Aguardando analise de risco...
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <h3>Reconhecimento Facial</h3>
+
+          <div class="face-scan">
+            <div class="face-line"></div>
+            <span>FACE ID</span>
+          </div>
+
+          <button onclick="startFaceScan()">Escanear rosto</button>
+
+          <div class="ai-result" id="faceResult">
+            Scanner facial aguardando validacao...
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <h3>QR Code Seguro</h3>
+
+          <div class="qr-box">
+            <div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div>
+            <div></div><div></div><div></div><div></div>
+          </div>
+
+          <button onclick="validateQRCode()">Validar QR Code</button>
+
+          <div class="ai-result" id="qrResult">
+            QR Code aguardando autenticacao...
+          </div>
+        </div>
+      </div>
+
+      <div class="report-box" id="reportBox">
+        <h3>Relatorio Automatico da IA</h3>
+        <p>
+          Clique em "Gerar relatorio IA" para criar um resumo automatico
+          sobre os eventos, riscos e recomendacoes da central.
+        </p>
+      </div>
+    </section>
+
+    <section class="threat-map-box" id="threat-map">
+      <div class="alerts-top">
+        <h3>Mapa de Ameacas</h3>
+        <button onclick="toggleDemoMode()" id="demoBtn">Iniciar Demo Mode</button>
+      </div>
+
+      <div class="threat-map">
+        <div class="map-center">NANO CORE</div>
+        <div class="map-point point-one"></div>
+        <div class="map-point point-two"></div>
+        <div class="map-point point-three"></div>
+        <div class="map-point point-four"></div>
+        <div class="map-point point-five"></div>
+        <div class="map-line line-one"></div>
+        <div class="map-line line-two"></div>
+        <div class="map-line line-three"></div>
+      </div>
+    </section>
+
+    <section class="terminal-box" id="terminal-area">
+      <div class="terminal-top">
+        <h3>Terminal da IA</h3>
+      </div>
+
+      <div class="terminal" id="terminal">
+        <p>> Inicializando sistema...</p>
+        <p>> Firewall protegido.</p>
+        <p>> IA analisando comportamento.</p>
+        <p>> Nenhuma ameaca critica encontrada.</p>
+      </div>
+    </section>
+
+    <section class="alerts-box" id="alerts">
+      <div class="alerts-top">
+        <h3>Alertas Recentes</h3>
+        <button onclick="generateAlert()">Simular ameaca</button>
+        <button onclick="sendCriticalNotification()">Enviar alerta</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Evento</th>
+            <th>Origem</th>
+            <th>Risco</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody id="alertsTable">
+          <tr>
+            <td>Login suspeito</td>
+            <td>IP 192.168.0.44</td>
+            <td><span class="high">Alto</span></td>
+            <td>Em analise</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="settings-box" id="settings">
+      <div class="section-header">
+        <div>
+          <h2>Configuracao do Cliente</h2>
+          <p>Personalize a demo para uma empresa, condominio ou portaria.</p>
+        </div>
+      </div>
+
+      <form class="settings-grid" id="settingsForm">
+        <label>
+          Nome do produto
+          <input id="companyName" name="companyName" type="text" placeholder="Nano Security AI">
+        </label>
+
+        <label>
+          Cliente
+          <input id="clientName" name="clientName" type="text" placeholder="Cliente Demo">
+        </label>
+
+        <label>
+          Segmento
+          <input id="sector" name="sector" type="text" placeholder="Condominio inteligente">
+        </label>
+
+        <label>
+          Canal de alerta
+          <input id="alertChannel" name="alertChannel" type="text" placeholder="WhatsApp + E-mail">
+        </label>
+
+        <label>
+          Sigla da marca
+          <input id="logoText" name="logoText" type="text" placeholder="NS">
+        </label>
+
+        <button type="submit">Salvar configuracao</button>
+      </form>
+
+      <div class="notification-feed" id="notificationFeed">
+        <strong>Ultima notificacao</strong>
+        <span>Aguardando envio de alerta.</span>
+      </div>
+    </section>
+
+    <section class="admin-box" id="admin">
+      <div class="section-header">
+        <div>
+          <h2>Painel Administrativo</h2>
+          <p>Cadastre usuarios, dispositivos e regras para demonstrar um MVP completo.</p>
+        </div>
+        <button onclick="loadAdminPanel()">Atualizar admin</button>
+      </div>
+
+      <div class="admin-grid">
+        <form class="admin-card" id="userForm">
+          <h3>Novo usuario</h3>
+          <input name="name" type="text" placeholder="Nome">
+          <input name="username" type="text" placeholder="Usuario">
+          <input name="password" type="password" placeholder="Senha">
+          <select name="role">
+            <option value="viewer">Viewer</option>
+            <option value="analyst">Analyst</option>
+            <option value="admin">Admin</option>
+          </select>
+          <button type="submit">Cadastrar usuario</button>
+        </form>
+
+        <form class="admin-card" id="deviceForm">
+          <h3>Novo dispositivo</h3>
+          <input name="name" type="text" placeholder="Nome do dispositivo">
+          <input name="type" type="text" placeholder="Tipo">
+          <select name="status">
+            <option value="online">Online</option>
+            <option value="offline">Offline</option>
+            <option value="quarantine">Quarentena</option>
+          </select>
+          <input name="risk" type="number" min="0" max="99" placeholder="Risco">
+          <button type="submit">Cadastrar dispositivo</button>
+        </form>
+
+        <form class="admin-card" id="ruleForm">
+          <h3>Nova regra</h3>
+          <input name="name" type="text" placeholder="Nome da regra">
+          <input name="condition" type="text" placeholder="Condicao">
+          <select name="risk">
+            <option value="Baixo">Baixo</option>
+            <option value="Medio">Medio</option>
+            <option value="Alto">Alto</option>
+          </select>
+          <input name="action" type="text" placeholder="Acao automatica">
+          <button type="submit">Cadastrar regra</button>
+        </form>
+      </div>
+
+      <div class="admin-lists" id="adminLists">
+        <div>Faca login como admin/admin123 e clique em atualizar admin.</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/ai.js"></script>
+</body>
+</html>

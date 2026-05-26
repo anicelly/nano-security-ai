@@ -1,0 +1,27 @@
+{
+  "name": "nano-security-ai-backend",
+  "version": "1.0.0",
+  "description": "Backend da plataforma Nano Security AI",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "keywords": [
+    "security",
+    "ai",
+    "node",
+    "express",
+    "cybersecurity"
+  ],
+  "author": "Anicely Mariano",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

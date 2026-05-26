@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "Core Firewall",
+    "type": "firewall",
+    "status": "online",
+    "risk": 12
+  },
+  {
+    "id": 2,
+    "name": "Portaria 01",
+    "type": "access-control",
+    "status": "online",
+    "risk": 18
+  },
+  {
+    "id": 3,
+    "name": "Camera Facial A",
+    "type": "biometric",
+    "status": "online",
+    "risk": 9
+  },
+  {
+    "id": 4,
+    "name": "Notebook desconhecido",
+    "type": "endpoint",
+    "status": "quarantine",
+    "risk": 83
+  },
+  {
+    "id": 5,
+    "name": "Gateway IoT",
+    "type": "network",
+    "status": "online",
+    "risk": 34
+  }
+]
