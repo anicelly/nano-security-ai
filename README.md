@@ -1,15 +1,16 @@
 # Nano Security AI
 
-Central SOC futurista para demonstracoes comerciais de seguranca com IA.
+Protótipo de uma central de operações de segurança (SOC) para explorar indicadores, priorizar alertas e apresentar relatórios com dados simulados.
 
 Criado por **Anicely Cruz**.
 
-## Visao geral
+## Roteiro de demonstração
 
-Nano Security AI e uma experiencia de monitoramento inteligente com dashboard,
-alertas, mapa de ameacas, modulo de IA, relatorio imprimivel, notificacoes
-simuladas e configuracao de cliente. O projeto foi preparado para ser vendido
-como prototipo premium, MVP comercial ou base para um sistema customizado.
+1. Abra o dashboard e identifique quais alertas merecem atenção primeiro.
+2. Consulte o painel administrativo para conhecer as regras de risco e os dispositivos cadastrados.
+3. Gere um relatório em PDF e compare os indicadores com o painel.
+
+A demonstração usa Node.js 24 ou superior, Express e SQLite. O acesso de exemplo é destinado a testes locais com dados fictícios.
 
 ## Funcionalidades
 
